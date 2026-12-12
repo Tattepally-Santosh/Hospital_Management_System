@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Patient form | CarePoint{% endblock %}{% block heading %}{{ 'Edit patient' if patient else 'Register patient' }}{% endblock %}
+{% block content %}<div class="form-card"><h2>{{ 'Update patient details' if patient else 'New patient registration' }}</h2><p>Enter the patient's basic information below.</p>
+<form method="post" action="{{ '/patients/' ~ patient.id ~ '/edit' if patient else '/patients/new' }}" class="form-grid">
+<label>Full name<input name="full_name" required value="{{ patient.full_name if patient else '' }}" placeholder="Patient full name"></label>
+<label>Age<input type="number" name="age" min="0" max="120" required value="{{ patient.age if patient else '' }}"></label>
+<label>Gender<select name="gender" required><option value="">Select gender</option>{% for g in ['Female','Male','Other'] %}<option {{ 'selected' if patient and patient.gender == g else '' }}>{{ g }}</option>{% endfor %}</select></label>
+<label>Phone number<input name="phone" required value="{{ patient.phone if patient else '' }}" placeholder="Phone number"></label>
+<label>Email address<input type="email" name="email" value="{{ patient.email if patient and patient.email else '' }}" placeholder="name@example.com"></label>
+<label class="full">Address<textarea name="address" rows="3" placeholder="Patient address">{{ patient.address if patient and patient.address else '' }}</textarea></label>
+<div class="form-actions"><a class="btn btn-light" href="/patients">Cancel</a><button class="btn btn-primary">Save patient</button></div></form></div>{% endblock %}

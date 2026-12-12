@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Patients | CarePoint{% endblock %}{% block heading %}Patients{% endblock %}
+{% block content %}<div class="section-head"><div><h2>Patient directory</h2><p>Manage registered patient information.</p></div><a class="btn btn-primary" href="/patients/new">＋ Add patient</a></div>
+<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Age</th><th>Gender</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead><tbody>
+{% for p in patients %}<tr><td><strong>{{ p.full_name }}</strong><small class="subline">Patient ID #{{ p.id }}</small></td><td>{{ p.age }}</td><td>{{ p.gender }}</td><td>{{ p.phone }}</td><td>{{ p.email or '—' }}</td><td class="actions"><a class="text-link" href="/patients/{{ p.id }}/edit">Edit</a><form method="post" action="/patients/{{ p.id }}/delete" onsubmit="return confirm('Delete this patient?')"><button class="text-danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="6" class="empty">No patients registered yet.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

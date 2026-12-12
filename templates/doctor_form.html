@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Doctor form | CarePoint{% endblock %}{% block heading %}{{ 'Edit doctor' if doctor else 'Add doctor' }}{% endblock %}
+{% block content %}<div class="form-card"><h2>{{ 'Update doctor details' if doctor else 'New doctor profile' }}</h2><p>Enter the doctor's professional information.</p>
+<form method="post" action="{{ '/doctors/' ~ doctor.id ~ '/edit' if doctor else '/doctors/new' }}" class="form-grid">
+<label>Full name<input name="full_name" required value="{{ doctor.full_name if doctor else '' }}"></label>
+<label>Specialization<input name="specialization" required value="{{ doctor.specialization if doctor else '' }}" placeholder="e.g. Cardiology"></label>
+<label>Phone number<input name="phone" required value="{{ doctor.phone if doctor else '' }}"></label>
+<label>Email address<input type="email" name="email" value="{{ doctor.email if doctor and doctor.email else '' }}"></label>
+<label>Consultation fee (₹)<input type="number" step="0.01" min="0" name="consultation_fee" required value="{{ doctor.consultation_fee if doctor else '500.00' }}"></label>
+<div class="form-actions"><a class="btn btn-light" href="/doctors">Cancel</a><button class="btn btn-primary">Save doctor</button></div></form></div>{% endblock %}

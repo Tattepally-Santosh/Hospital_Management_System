@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}CarePoint Hospital{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon">✚</span><span>CarePoint<small>HOSPITAL ADMIN</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav-link {% if request.url.path == '/' %}active{% endif %}" href="/">▦ <span>Dashboard</span></a>
+    <a class="nav-link {% if request.url.path.startswith('/patients') %}active{% endif %}" href="/patients">♙ <span>Patients</span></a>
+    <a class="nav-link {% if request.url.path.startswith('/doctors') %}active{% endif %}" href="/doctors">⚕ <span>Doctors</span></a>
+    <a class="nav-link {% if request.url.path.startswith('/appointments') %}active{% endif %}" href="/appointments">▣ <span>Appointments</span></a>
+    <a class="nav-link {% if request.url.path.startswith('/billing') %}active{% endif %}" href="/billing">▤ <span>Billing</span></a>
+    <div class="sidebar-bottom"><div class="avatar">A</div><div>Administrator<small>Hospital staff</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">HOSPITAL MANAGEMENT</div><div class="page-heading">{% block heading %}Overview{% endblock %}</div></div><div class="top-right"><span class="online-dot"></span> System online</div></header>
+    <section class="content">{% block content %}{% endblock %}</section>
+    <footer>CarePoint Hospital Management <span>·</span> Internal administration portal</footer>
+  </main>
+</div>
+</body></html>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}New appointment | CarePoint{% endblock %}{% block heading %}New appointment{% endblock %}
+{% block content %}<div class="form-card"><h2>Schedule a patient visit</h2><p>Choose a patient, doctor and appointment time.</p>
+{% if not patients or not doctors %}<div class="notice">You need at least one patient and one doctor before creating an appointment. <a href="/patients/new">Add patient</a> · <a href="/doctors/new">Add doctor</a></div>{% else %}
+<form method="post" action="/appointments/new" class="form-grid">
+<label>Patient<select name="patient_id" required><option value="">Select patient</option>{% for p in patients %}<option value="{{ p.id }}">{{ p.full_name }} (ID #{{ p.id }})</option>{% endfor %}</select></label>
+<label>Doctor<select name="doctor_id" required><option value="">Select doctor</option>{% for d in doctors %}<option value="{{ d.id }}">{{ d.full_name }} — {{ d.specialization }}</option>{% endfor %}</select></label>
+<label>Date<input type="date" name="appointment_date" required></label><label>Time<input type="time" name="appointment_time" required></label>
+<label>Reason<input name="reason" placeholder="Reason for visit"></label><label>Status<select name="status"><option>Scheduled</option><option>Completed</option><option>Cancelled</option></select></label>
+<div class="form-actions"><a class="btn btn-light" href="/appointments">Cancel</a><button class="btn btn-primary">Create appointment</button></div></form>{% endif %}</div>{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CarePoint{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="welcome"><div><div class="eyebrow light">WELCOME BACK</div><h1>Hospital overview</h1><p>Here’s what’s happening at your hospital today.</p></div><div class="welcome-mark">✚</div></div>
+<div class="stats">
+  <div class="stat-card"><div class="stat-icon blue">♙</div><div class="stat-label">Total patients</div><div class="stat-value">{{ stats.patients }}</div><div class="stat-note">Registered patients</div></div>
+  <div class="stat-card"><div class="stat-icon purple">⚕</div><div class="stat-label">Doctors</div><div class="stat-value">{{ stats.doctors }}</div><div class="stat-note">Medical professionals</div></div>
+  <div class="stat-card"><div class="stat-icon green">▣</div><div class="stat-label">Appointments</div><div class="stat-value">{{ stats.appointments }}</div><div class="stat-note">All recorded appointments</div></div>
+  <div class="stat-card"><div class="stat-icon orange">₹</div><div class="stat-label">Unpaid bills</div><div class="stat-value">{{ stats.unpaid }}</div><div class="stat-note">Awaiting payment</div></div>
+</div>
+<div class="section-head"><div><h2>Recent appointments</h2><p>Latest scheduled patient visits</p></div><a class="btn btn-primary" href="/appointments/new">＋ New appointment</a></div>
+<div class="table-wrap"><table><thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead><tbody>
+{% for a in appointments %}<tr><td><strong>{{ a.patient.full_name }}</strong></td><td>{{ a.doctor.full_name }}</td><td>{{ a.appointment_date }}</td><td>{{ a.appointment_time }}</td><td><span class="pill {{ a.status|lower }}">{{ a.status }}</span></td></tr>{% else %}<tr><td colspan="5" class="empty">No appointments yet. Create your first appointment.</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="quick-links"><a href="/patients/new">＋ Register patient</a><a href="/doctors/new">＋ Add doctor</a><a href="/billing/new">＋ Create bill</a></div>
+{% endblock %}
